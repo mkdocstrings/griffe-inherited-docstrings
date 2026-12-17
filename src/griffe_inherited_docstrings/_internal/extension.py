@@ -29,7 +29,7 @@ if TYPE_CHECKING:
 
 def _docstring_above(obj: Object) -> Docstring | None:
     with contextlib.suppress(IndexError, KeyError):
-        for parent in obj.parent.mro():  # ty:ignore[unresolved-attribute]
+        for parent in obj.parent.mro():  # ty:ignore[missing-union-attribute]
             # Fetch docstring from first parent that has the member.
             if obj.name in parent.members:
                 return parent.members[obj.name].docstring
@@ -56,7 +56,7 @@ def _inherit_docstrings(obj: Object, *, merge: bool = False, seen: set[str] | No
         # It means that we can just check the first parent with the member
         # when actually inheriting (and optionally merging) a docstring,
         # since the docstrings of the other parents have already been inherited.
-        for parent in reversed(obj.mro()):  # ty:ignore[unresolved-attribute]
+        for parent in reversed(obj.mro()):  # ty:ignore[missing-attribute]
             _inherit_docstrings(parent, merge=merge, seen=seen)
 
         for member in obj.members.values():
